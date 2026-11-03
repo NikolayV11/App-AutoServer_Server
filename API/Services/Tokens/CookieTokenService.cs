@@ -99,12 +99,8 @@ public class CookieTokenService : ICookieTokenService
         {
             HttpOnly = true,
             Secure = true,
-<<<<<<< HEAD
             //SameSite = SameSiteMode.Strict
             SameSite = SameSiteMode.None
-=======
-            SameSite = SameSiteMode.Strict
->>>>>>> 7c4b81844a5cc51bd9753cb9870329eb77507ddd
         });
     }
 }
