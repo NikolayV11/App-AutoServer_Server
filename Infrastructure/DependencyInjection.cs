@@ -1,4 +1,5 @@
-﻿using Infrastructure.Repositories.Users;
+﻿using Infrastructure.Repositories.Car;
+using Infrastructure.Repositories.Users;
 using Mapster;
 using MapsterMapper;
 using Microsoft.EntityFrameworkCore;
@@ -27,6 +28,7 @@ public static class DependencyInjection
         services.AddSingleton(config);
         services.AddScoped<IMapper, ServiceMapper>();
         services.AddUserRepositories();
+        services.AddCarRepositories();
 
         return services;
     }
