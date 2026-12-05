@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories.Users.GetAll;
 
-public class GetAllAdminRepository : IGetAllRepository<AdminProfile>
+public class GetAllAdminRepository : IGetAllPagetRepository<AdminProfile>
 {
     private readonly AppDbContext _context;
     private readonly IMapper _mapper;

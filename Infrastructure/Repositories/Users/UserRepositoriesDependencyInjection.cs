@@ -36,10 +36,10 @@ public static class UserRepositoriesDependencyInjection
         services.AddScoped<IGetSingleByRepository<AdminProfile, Guid>, GetByIdAdminRepository>();
 
         // Возвращение всех профилей по страницам
-        services.AddScoped<IGetAllRepository<User>, GetAllUserRepository>();
-        services.AddScoped<IGetAllRepository<ClientProfile>, GetAllClientRepository>();
-        services.AddScoped<IGetAllRepository<EmployeeProfile>, GetAllEmployeeRepository>();
-        services.AddScoped<IGetAllRepository<AdminProfile>, GetAllAdminRepository>();
+        services.AddScoped<IGetAllPagetRepository<User>, GetAllUserRepository>();
+        services.AddScoped<IGetAllPagetRepository<ClientProfile>, GetAllClientRepository>();
+        services.AddScoped<IGetAllPagetRepository<EmployeeProfile>, GetAllEmployeeRepository>();
+        services.AddScoped<IGetAllPagetRepository<AdminProfile>, GetAllAdminRepository>();
 
         // Возвращение по полям пользователей
         services.AddScoped<IGetSingleByRepository<User, string>, GetByEmailUserRepository>();

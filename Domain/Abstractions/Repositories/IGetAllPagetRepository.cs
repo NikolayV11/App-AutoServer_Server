@@ -1,6 +1,6 @@
 ﻿namespace Domain.Abstractions.Repositories;
 
-public interface IGetAllRepository<TType> where TType : class
+public interface IGetAllPagetRepository<TType> where TType : class
 {
     Task<List<TType>> GetAllAsync(int pageNumber, int pageSize);
 }

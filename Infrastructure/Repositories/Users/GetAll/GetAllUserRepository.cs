@@ -4,7 +4,7 @@ using MapsterMapper;
 using Microsoft.EntityFrameworkCore;
 namespace Infrastructure.Repositories.Users.GetAll;
 
-public class GetAllUserRepository : IGetAllRepository<User>
+public class GetAllUserRepository : IGetAllPagetRepository<User>
 {
     private readonly AppDbContext _context;
     private readonly IMapper _mapper;

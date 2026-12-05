@@ -22,6 +22,22 @@ namespace Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Infrastructure.Entities.Car.ManufacturerEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("manufacturers", (string)null);
+                });
+
             modelBuilder.Entity("Infrastructure.Entities.Profiles.AdminEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -53,7 +69,7 @@ namespace Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<decimal>("Descount")
+                    b.Property<decimal>("Discount")
                         .HasColumnType("decimal(5,2)");
 
                     b.Property<Guid>("UserId")
