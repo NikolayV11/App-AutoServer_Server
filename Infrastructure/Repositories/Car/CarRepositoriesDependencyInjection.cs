@@ -1,10 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Domain.Abstractions.Repositories;
+using Domain.Models.Car;
+using Infrastructure.Repositories.Car.Create;
+using Infrastructure.Repositories.Car.GetAll;
+using Infrastructure.Repositories.Car.GetById;
+using Infrastructure.Repositories.Car.Update;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace Infrastructure.Repositories.Car
+namespace Infrastructure.Repositories.Car;
+
+public static class CarRepositoriesDependencyInjection
 {
-    internal class CarRepositoriesDependencyInjection
+    public static IServiceCollection AddCarRepositories(this IServiceCollection services)
     {
+        // Создание
+        services.AddScoped<ICreateRepository<Manufacturer>, CreateManufacturerRepository>();
+
+        // Обновление
+        services.AddScoped<IUpdateRepository<Manufacturer>, UpdateManufacturerRepository>();
+
+        // Получить все
+        services.AddScoped<IGetAllRepository<Manufacturer>, GetAllManufacturerRepository>();
+
+        // Получить по Id
+        services.AddScoped<IGetSingleByRepository<Manufacturer, Guid>, GetByIdManufacturerRepository>();
+
+        return services;
     }
 }
