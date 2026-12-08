@@ -43,7 +43,7 @@ public static class UserRepositoriesDependencyInjection
 
         // Возвращение по полям пользователей
         services.AddScoped<IGetSingleByRepository<User, string>, GetByEmailUserRepository>();
-        services.AddScoped<IGetListByRepository<User, UserRole>, GetByRoleUserRepository>();
+        services.AddScoped<IGetListByPagetRepository<User, UserRole>, GetByRoleUserRepository>();
 
         // возврат численности
         services.AddScoped<IGetCountRepository<UserRole>, GetCountUsersRoleRepository>();

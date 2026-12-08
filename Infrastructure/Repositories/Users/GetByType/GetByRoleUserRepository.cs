@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories.Users.GetByType;
 
-public class GetByRoleUserRepository : IGetListByRepository<User, UserRole>
+public class GetByRoleUserRepository : IGetListByPagetRepository<User, UserRole>
 {
     private readonly AppDbContext _context;
     private readonly IMapper _mapper;
