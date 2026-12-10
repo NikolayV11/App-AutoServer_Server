@@ -1,5 +1,6 @@
 ﻿using Domain.Abstractions.Repositories;
 using Domain.Models.Car;
+using Infrastructure.Entities.Car;
 using MapsterMapper;
 
 namespace Infrastructure.Repositories.Car.Create;
@@ -17,15 +18,15 @@ public class CreateManufacturerRepository : ICreateRepository<Manufacturer>
 
     public async Task<Manufacturer?> CreateAndResultAsync(Manufacturer data)
     {
-        var entity = _mapper.Map<Manufacturer>(data);
+        var entity = _mapper.Map<ManufacturerEntity>(data);
 
-        _context.Add(entity);
+        _context.Manufacturers.Add(entity);
 
-        return await _context.SaveChangesAsync() > 0 ? entity : null;
+        return await _context.SaveChangesAsync() > 0 ? data : null;
     }
 
     public async Task<bool> CreateAsync(Manufacturer data)
     {
-       return CreateAndResultAsync(data) != null;
+       return await CreateAndResultAsync(data) != null;
     }
 }

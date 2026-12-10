@@ -49,7 +49,7 @@ public static class UserRepositoriesDependencyInjection
         services.AddScoped<IGetCountRepository<UserRole>, GetCountUsersRoleRepository>();
         services.AddScoped<IGetCountRepository<Status>, GetCountUserStatusRepository>();
 
-        services.AddScoped<IPasswordHasher, PasswordHasher>();
+        
 
         return services;
     }

@@ -1,4 +1,4 @@
-﻿using Domain.Models.Validators;
+﻿using Domain.Models.Car.Validators;
 
 namespace Domain.Tests.Models.Validators;
 

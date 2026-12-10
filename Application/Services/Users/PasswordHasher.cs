@@ -1,6 +1,7 @@
-﻿using Domain.Abstractions.Services;
+﻿using BCrypt.Net;
+using Domain.Abstractions.Services;
 
-namespace Infrastructure.Repositories.Users;
+namespace Application.Services.Users;
 
 public class PasswordHasher : IPasswordHasher
 {

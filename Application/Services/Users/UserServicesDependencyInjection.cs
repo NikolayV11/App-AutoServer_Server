@@ -3,7 +3,6 @@ using Application.DTOs.Users.Response;
 using Application.Services.Users.Create;
 using Application.Services.Users.GetByType;
 using Domain.Abstractions.Services;
-using Infrastructure.Repositories.Users;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Application.Services.Users;

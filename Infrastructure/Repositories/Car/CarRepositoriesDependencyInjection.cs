@@ -3,6 +3,7 @@ using Domain.Models.Car;
 using Infrastructure.Repositories.Car.Create;
 using Infrastructure.Repositories.Car.GetAll;
 using Infrastructure.Repositories.Car.GetById;
+using Infrastructure.Repositories.Car.GetByType;
 using Infrastructure.Repositories.Car.Update;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -23,6 +24,10 @@ public static class CarRepositoriesDependencyInjection
 
         // Получить по Id
         services.AddScoped<IGetSingleByRepository<Manufacturer, Guid>, GetByIdManufacturerRepository>();
+
+        // Поиск по типам
+        services.AddScoped<IGetSingleByRepository<Manufacturer, string>, GetByNameManufacturerRepository>();
+        services.AddScoped<IGetByListRepository<Manufacturer, string>, GetByListNameManufacturerRepository>();
 
         return services;
     }
