@@ -1,6 +1,7 @@
 ﻿using Application.DTOs.Car.Request;
 using Application.DTOs.Car.Response;
 using Application.Services.Car.Create;
+using Application.Services.Car.GetAll;
 using Application.Services.Car.GetByType;
 using Domain.Abstractions.Services;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,6 +15,8 @@ public static class CarServicesDependencyInjection
         services.AddScoped<ICreateService<CreateManufacturerRequest>, CreateManufacturerService>();
 
         services.AddScoped<IGetByTypeService<GetManufacturerRespose, string>, GetByNameManufacturerService>();
+
+        services.AddScoped<IGetAllService<GetManufacturerRespose>, GetAllManufacturerService>();
         return services;
     }
 }
