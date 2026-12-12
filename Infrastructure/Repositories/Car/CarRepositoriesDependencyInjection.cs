@@ -1,4 +1,5 @@
-﻿using Domain.Abstractions.Repositories;
+﻿using Application.DTOs.Car.Response;
+using Domain.Abstractions.Repositories;
 using Domain.Models.Car;
 using Infrastructure.Repositories.Car.Create;
 using Infrastructure.Repositories.Car.GetAll;
@@ -27,7 +28,7 @@ public static class CarRepositoriesDependencyInjection
 
         // Поиск по типам
         services.AddScoped<IGetSingleByRepository<Manufacturer, string>, GetByNameManufacturerRepository>();
-        services.AddScoped<IGetByListRepository<Manufacturer, string>, GetByListNameManufacturerRepository>();
+        services.AddScoped<IGetByListRepository<GetManufacturerRespose, string>, GetByListNameManufacturerRepository>();
 
         return services;
     }

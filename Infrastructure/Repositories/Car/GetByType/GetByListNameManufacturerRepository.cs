@@ -1,11 +1,12 @@
-﻿using Domain.Abstractions.Repositories;
+﻿using Application.DTOs.Car.Response;
+using Domain.Abstractions.Repositories;
 using Domain.Models.Car;
 using MapsterMapper;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories.Car.GetByType;
 
-public class GetByListNameManufacturerRepository : IGetByListRepository<Manufacturer, string>
+public class GetByListNameManufacturerRepository : IGetByListRepository<GetManufacturerRespose, string>
 {
     private readonly AppDbContext _context;
     private readonly IMapper _mapper;
@@ -16,7 +17,7 @@ public class GetByListNameManufacturerRepository : IGetByListRepository<Manufact
         _mapper = mapper;
     }
 
-    public async Task<List<Manufacturer>> GetByListAsync(string name, CancellationToken token = default)
+    public async Task<List<GetManufacturerRespose>> GetByListAsync(string name, CancellationToken token = default)
     {
         var entityes = await _context.Manufacturers
             .AsNoTracking()
@@ -24,6 +25,6 @@ public class GetByListNameManufacturerRepository : IGetByListRepository<Manufact
                 EF.Functions.ILike(m.Name, $"%{name}%"))
             .ToListAsync(token);
 
-        return _mapper.Map<List<Manufacturer>>(entityes);
+        return _mapper.Map<List<GetManufacturerRespose>>(entityes);
     }
 }

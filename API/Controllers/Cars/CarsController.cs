@@ -12,17 +12,20 @@ namespace API.Controllers.Cars
     public class CarsController : ControllerBase
     {
         private readonly IGetByTypeService<GetManufacturerRespose, string> _getName;
+        private readonly IGetListNameService<List<GetManufacturerRespose>> _getNameList;
         private readonly IGetAllService<GetManufacturerRespose> _getAll;
         private readonly ICreateService<CreateManufacturerRequest> _createManuf;
 
         public CarsController(
             IGetByTypeService<GetManufacturerRespose, string> getName, 
             ICreateService<CreateManufacturerRequest> createManuf,
-            IGetAllService<GetManufacturerRespose> getAll)
+            IGetAllService<GetManufacturerRespose> getAll,
+            IGetListNameService<List<GetManufacturerRespose>> getNameList)
         {
             _getName = getName;
             _createManuf = createManuf;
             _getAll = getAll;
+            _getNameList = getNameList;
         }
 
         [HttpGet]
@@ -36,6 +39,12 @@ namespace API.Controllers.Cars
             return Ok(car);
         }
 
+        [HttpGet("search")]
+        public async Task<IActionResult> GetListName([FromQuery] string name, CancellationToken token)
+        {
+            var list = await _getNameList.GetListName(name, token);
+            return Ok(list);
+        }
         [HttpGet("all")]
         public async Task<IActionResult> GetAll(CancellationToken token)
         {

@@ -25,6 +25,7 @@ public class GlobalExceptionHandler : IExceptionHandler
         // Распределяем статус-коды в зависимости от типа возникшей ошибки
         var statusCode = exception switch
         {
+            InvalidOperationException => HttpStatusCode.BadRequest,
             ArgumentException => HttpStatusCode.BadRequest, // 400 Bad Request для "Пользователь не найден"
             UnauthorizedAccessException => HttpStatusCode.Unauthorized, // 401 Unauthorized
             KeyNotFoundException => HttpStatusCode.NotFound, // 404 Not Found
@@ -40,7 +41,7 @@ public class GlobalExceptionHandler : IExceptionHandler
             Status = (int)statusCode,
             Title = statusCode == HttpStatusCode.InternalServerError ? "Внутренняя ошибка сервера" : "Ошибка выполнения запроса",
             Detail = exception.Message,
-            Instance = httpContext.Request.Path
+            Instance = $"{httpContext.Request.Path}{httpContext.Request.QueryString}"
         };
 
         // Отправляем JSON клиенту

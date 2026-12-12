@@ -17,6 +17,8 @@ public static class CarServicesDependencyInjection
         services.AddScoped<IGetByTypeService<GetManufacturerRespose, string>, GetByNameManufacturerService>();
 
         services.AddScoped<IGetAllService<GetManufacturerRespose>, GetAllManufacturerService>();
+
+        services.AddScoped<IGetListNameService<List<GetManufacturerRespose>>, GetListNameManufacturerService>();
         return services;
     }
 }

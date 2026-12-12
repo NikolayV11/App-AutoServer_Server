@@ -20,11 +20,18 @@ public class CreateManufacturerService : ICreateService<CreateManufacturerReques
     {
         var entity = await _getName.GetSingleByAsync(data.Name);
 
-        if(entity is null)
+        if (entity is not null)
         {
-            return await _create.CreateAsync(Manufacturer.Create(Guid.NewGuid(), data.Name));
+            throw new InvalidOperationException($"Производитель «{data.Name}» уже существует.");
         }
 
-        return false;
+        var isCreated = await _create.CreateAsync(Manufacturer.Create(Guid.NewGuid(), data.Name));
+
+        if (!isCreated)
+        {
+            throw new Exception("Не удалось сохранить производителя в базу данных.");
+        }
+
+        return true;
     }
 }

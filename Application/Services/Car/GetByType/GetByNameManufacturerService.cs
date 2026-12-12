@@ -16,9 +16,10 @@ public class GetByNameManufacturerService : IGetByTypeService<GetManufacturerRes
     public async Task<GetManufacturerRespose?> GetByAsync(string value)
     {
         var model = await _getName.GetSingleByAsync(value);
-        Console.WriteLine(value);
+
         if (model is not null)
             return new GetManufacturerRespose(model.Id, model.Name);
+
         return null;
     }
 }

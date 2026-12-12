@@ -1,4 +1,5 @@
-﻿using Domain.Models.Car;
+﻿using Application.DTOs.Car.Response;
+using Domain.Models.Car;
 using Infrastructure.Entities.Car;
 using Mapster;
 
@@ -19,5 +20,8 @@ public class ManufactureMapingConfig : IRegister
                 m.Id,
                 m.Name
                 ));
+
+        config.NewConfig<ManufacturerEntity, GetManufacturerRespose>()
+            .MapWith(e => new GetManufacturerRespose(e.Id, e.Name));
     }
 }
