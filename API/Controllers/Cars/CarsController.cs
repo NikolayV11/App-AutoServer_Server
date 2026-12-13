@@ -45,6 +45,7 @@ namespace API.Controllers.Cars
             var list = await _getNameList.GetListName(name, token);
             return Ok(list);
         }
+
         [HttpGet("all")]
         public async Task<IActionResult> GetAll(CancellationToken token)
         {
