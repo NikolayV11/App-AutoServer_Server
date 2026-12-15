@@ -2,13 +2,13 @@
 
 namespace Domain.Tests.Models.Validators;
 
-public class NameodelTest
+public class VehicleTitleTest
 {
     [Theory]
     [InlineData("nam*e")]
     public void Valide_ProhibitedСharacters(string name)
     {
-        Action result = () => NameModel.Create(name);
+        Action result = () => VehicleTitle.Create(name);
 
         Assert.Throws<InvalidOperationException>(result);
     }
@@ -17,7 +17,7 @@ public class NameodelTest
     [InlineData("---")]
     public void Valide_Hyphen_Exception(string name)
     {
-        Action res = () => NameModel.Create(name);
+        Action res = () => VehicleTitle.Create(name);
 
         Assert.Throws<ArgumentException>(res);
     }
@@ -29,7 +29,7 @@ public class NameodelTest
     [InlineData("-M-", "M")]
     public void Test_removing_xtra_spaces(string name, string isValid)
     {
-       var result = NameModel.Create(name);
+       var result = VehicleTitle.Create(name);
 
         result.Value.Should().Be(isValid);
     }

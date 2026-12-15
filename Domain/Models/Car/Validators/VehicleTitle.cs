@@ -4,7 +4,7 @@ using System.Xml.Linq;
 
 namespace Domain.Models.Car.Validators;
 
-public class NameModel
+public class VehicleTitle
 {
     private static readonly SearchValues<char> AllowedChars =
         SearchValues.Create("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
@@ -12,7 +12,7 @@ public class NameModel
             + "0123456789 -");
 
     public string Value { get; private set; } = string.Empty;
-    private NameModel(string value)
+    private VehicleTitle(string value)
     {
         Value = value;
     }
@@ -56,7 +56,7 @@ public class NameModel
         return value;
     }
 
-    public static NameModel Create(string name)
+    public static VehicleTitle Create(string name)
     {
         if (HasForbiddenSymbols(name))
             throw new InvalidOperationException("Содержит запрещенные символы.");
@@ -70,6 +70,6 @@ public class NameModel
 
         name = CheckingHyphenSpace(name);
        
-        return new NameModel(name);
+        return new VehicleTitle(name);
     }
 }
