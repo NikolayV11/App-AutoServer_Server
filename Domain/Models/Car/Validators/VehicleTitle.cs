@@ -11,12 +11,6 @@ public class VehicleTitle
             + "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя"
             + "0123456789 -");
 
-    public string Value { get; private set; } = string.Empty;
-    private VehicleTitle(string value)
-    {
-        Value = value;
-    }
-
     private static bool HasForbiddenSymbols(string value)
     {
         return value.AsSpan().ContainsAnyExcept(AllowedChars);
@@ -56,7 +50,7 @@ public class VehicleTitle
         return value;
     }
 
-    public static VehicleTitle Create(string name)
+    public static string Create(string name)
     {
         if (HasForbiddenSymbols(name))
             throw new InvalidOperationException("Содержит запрещенные символы.");
@@ -69,7 +63,7 @@ public class VehicleTitle
         name = RemovingExtraSpaces(name);
 
         name = CheckingHyphenSpace(name);
-       
-        return new VehicleTitle(name);
+
+        return name;
     }
 }

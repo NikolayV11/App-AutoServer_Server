@@ -31,6 +31,6 @@ public class VehicleTitleTest
     {
        var result = VehicleTitle.Create(name);
 
-        result.Value.Should().Be(isValid);
+        result.Should().Be(isValid);
     }
 }
