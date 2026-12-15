@@ -1,4 +1,6 @@
 ﻿using System.Buffers;
+using System.Collections.Immutable;
+using System.Xml.Linq;
 
 namespace Domain.Models.Car.Validators;
 
@@ -30,13 +32,44 @@ public class NameModel
         return string.Join(' ', words);
     }
 
+    private static string AddSpaces(string value, int index)
+    {
+        if ((value[index + 1] == ' ') && (value[index - 1] != ' '))
+            { 
+                value = $"{value.Substring(0, index)} {value.Substring(index)}";
+            }
+        if ((value[index + 1] != ' ') && (value[index - 1] == ' '))
+            {
+                value = $"{value.Substring(0, index - 1)}{value.Substring(index)}";
+            }
+           
+        return value;
+    }
+
+    private static string CheckingHyphenSpace(string value)
+    {
+        var hyphen = value.IndexOf('-');
+        if(hyphen >= 0)
+        {
+            return AddSpaces(value, hyphen);
+        }
+        return value;
+    }
+
     public static NameModel Create(string name)
     {
         if (HasForbiddenSymbols(name))
             throw new InvalidOperationException("Содержит запрещенные символы.");
 
+        name = name.Trim(' ','-');
+
+        if (string.IsNullOrEmpty(name))
+            throw new ArgumentException("Имя не может состоять только из дефисов.", nameof(name));
+
         name = RemovingExtraSpaces(name);
-        
+
+        name = CheckingHyphenSpace(name);
+       
         return new NameModel(name);
     }
 }

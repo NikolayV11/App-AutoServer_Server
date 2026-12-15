@@ -14,8 +14,19 @@ public class NameodelTest
     }
 
     [Theory]
+    [InlineData("---")]
+    public void Valide_Hyphen_Exception(string name)
+    {
+        Action res = () => NameModel.Create(name);
+
+        Assert.Throws<ArgumentException>(res);
+    }
+
+    [Theory]
     [InlineData("as -  dd", "as - dd")]
-    [InlineData("M- 5", "M-5")]
+    [InlineData("M- 5", "M - 5")]
+    [InlineData("M -5", "M-5")]
+    [InlineData("-M-", "M")]
     public void Test_removing_xtra_spaces(string name, string isValid)
     {
        var result = NameModel.Create(name);
