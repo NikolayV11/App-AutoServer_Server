@@ -1,0 +1,16 @@
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace Infrastructure.Extensions;
+
+public static class ModelBuilderExtensions
+{
+    public static void SeedEnumTable<TEnum, TEntity>(
+        this ModelBuilder modelBuilder,
+        Func<TEnum, TEntity> convert)
+        where TEnum : struct, Enum
+        where TEntity : class
+    {
+        var entities = Enum.GetValues<TEnum>().Select(convert);
+        modelBuilder.Entity<TEntity>().HasData(entities);
+    }
+}
