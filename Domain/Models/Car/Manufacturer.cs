@@ -1,4 +1,6 @@
-﻿namespace Domain.Models.Car;
+﻿using Domain.Models.Car.Validators;
+
+namespace Domain.Models.Car;
 
 public class Manufacturer
 {
@@ -11,13 +13,13 @@ public class Manufacturer
         Name = name;
     }
 
-    public static Manufacturer Create(Guid id, string name)
+    public static Manufacturer Create(Guid id,string name)
     {
-        return new Manufacturer(id, name);
+        return new Manufacturer(id, VehicleTitle.Create(name));
     }
 
     public void UpName(string name)
     {
-        Name = name;
+        Name = VehicleTitle.Create(name);
     }
 }

@@ -1,6 +1,4 @@
 ﻿using System.Buffers;
-using System.Collections.Immutable;
-using System.Xml.Linq;
 
 namespace Domain.Models.Car.Validators;
 
@@ -18,24 +16,15 @@ public class VehicleTitle
 
     
     private static string RemovingExtraSpaces(string value) {
-        if (string.IsNullOrWhiteSpace(value))
-            throw new ArgumentException("Имя не может быть пустым.", nameof(value));
-
+      
         var words = value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
         return string.Join(' ', words);
     }
 
-    private static string AddSpaces(string value, int index)
+    private static string AddSpaces(string value)
     {
-        if ((value[index + 1] == ' ') && (value[index - 1] != ' '))
-            { 
-                value = $"{value.Substring(0, index)} {value.Substring(index)}";
-            }
-        if ((value[index + 1] != ' ') && (value[index - 1] == ' '))
-            {
-                value = $"{value.Substring(0, index - 1)}{value.Substring(index)}";
-            }
+        value = value.Replace(" -", "-").Replace("- ", "-");
            
         return value;
     }
@@ -45,7 +34,7 @@ public class VehicleTitle
         var hyphen = value.IndexOf('-');
         if(hyphen >= 0)
         {
-            return AddSpaces(value, hyphen);
+            return AddSpaces(value);
         }
         return value;
     }
@@ -57,8 +46,11 @@ public class VehicleTitle
 
         name = name.Trim(' ','-');
 
-        if (string.IsNullOrEmpty(name))
-            throw new ArgumentException("Имя не может состоять только из дефисов.", nameof(name));
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("Имя не может быть пустым.", nameof(name));
+
+        if(name.Length < 3)
+            throw new ArgumentException("Имя не может быть меньше 3 симвалов.", nameof(name));
 
         name = RemovingExtraSpaces(name);
 
