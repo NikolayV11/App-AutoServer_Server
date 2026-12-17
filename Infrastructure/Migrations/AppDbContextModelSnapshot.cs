@@ -22,6 +22,128 @@ namespace Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Infrastructure.Entities.Car.GenerationEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("generations", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 0,
+                            Name = "None"
+                        },
+                        new
+                        {
+                            Id = 1,
+                            Name = "I"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "II"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "III"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "IV"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "V"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "VI"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "VII"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "VIII"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "IX"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "X"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Name = "XI"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Name = "XII"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Name = "XIII"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Name = "XIV"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Name = "XV"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Name = "XVI"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Name = "XVII"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Name = "XVIII"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Name = "XIX"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Name = "XX"
+                        });
+                });
+
             modelBuilder.Entity("Infrastructure.Entities.Car.ManufacturerEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -36,6 +158,44 @@ namespace Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("manufacturers", (string)null);
+                });
+
+            modelBuilder.Entity("Infrastructure.Entities.Car.ModelAutoEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("EndDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Generation")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("ManufacturerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Generation");
+
+                    b.HasIndex("ManufacturerId", "Model", "Generation")
+                        .IsUnique();
+
+                    b.ToTable("models_auto", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ModelAuto_Dates_Order", "\"EndDate\" IS NULL OR \"EndDate\" >= \"StartDate\"");
+
+                            t.HasCheckConstraint("CK_ModelAuto_Model_MinLength", "length(trim(\"Model\")) >= 3");
+                        });
                 });
 
             modelBuilder.Entity("Infrastructure.Entities.Profiles.AdminEntity", b =>
@@ -156,6 +316,21 @@ namespace Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("users", (string)null);
+                });
+
+            modelBuilder.Entity("Infrastructure.Entities.Car.ModelAutoEntity", b =>
+                {
+                    b.HasOne("Infrastructure.Entities.Car.GenerationEntity", null)
+                        .WithMany()
+                        .HasForeignKey("Generation")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Infrastructure.Entities.Car.ManufacturerEntity", null)
+                        .WithMany()
+                        .HasForeignKey("ManufacturerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Infrastructure.Entities.Profiles.AdminEntity", b =>
