@@ -166,12 +166,6 @@ namespace Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<DateTime?>("EndDate")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("Generation")
-                        .HasColumnType("integer");
-
                     b.Property<Guid>("ManufacturerId")
                         .HasColumnType("uuid");
 
@@ -180,6 +174,32 @@ namespace Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.HasKey("Id");
+
+                    b.HasIndex("ManufacturerId", "Model")
+                        .IsUnique();
+
+                    b.ToTable("models_auto", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ModelAuto_Model_MinLength", "length(trim(\"Model\")) >= 3");
+                        });
+                });
+
+            modelBuilder.Entity("Infrastructure.Entities.Car.ModelGenerationEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly?>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("Generation")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("ModelAutoId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateOnly>("StartDate")
                         .HasColumnType("date");
 
@@ -187,14 +207,11 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("Generation");
 
-                    b.HasIndex("ManufacturerId", "Model", "Generation")
-                        .IsUnique();
+                    b.HasIndex("ModelAutoId");
 
-                    b.ToTable("models_auto", null, t =>
+                    b.ToTable("models_generations", null, t =>
                         {
                             t.HasCheckConstraint("CK_ModelAuto_Dates_Order", "\"EndDate\" IS NULL OR \"EndDate\" >= \"StartDate\"");
-
-                            t.HasCheckConstraint("CK_ModelAuto_Model_MinLength", "length(trim(\"Model\")) >= 3");
                         });
                 });
 
@@ -320,15 +337,24 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Infrastructure.Entities.Car.ModelAutoEntity", b =>
                 {
+                    b.HasOne("Infrastructure.Entities.Car.ManufacturerEntity", null)
+                        .WithMany()
+                        .HasForeignKey("ManufacturerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Infrastructure.Entities.Car.ModelGenerationEntity", b =>
+                {
                     b.HasOne("Infrastructure.Entities.Car.GenerationEntity", null)
                         .WithMany()
                         .HasForeignKey("Generation")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Infrastructure.Entities.Car.ManufacturerEntity", null)
+                    b.HasOne("Infrastructure.Entities.Car.ModelAutoEntity", null)
                         .WithMany()
-                        .HasForeignKey("ManufacturerId")
+                        .HasForeignKey("ModelAutoId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });

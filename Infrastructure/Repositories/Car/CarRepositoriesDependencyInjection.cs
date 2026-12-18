@@ -16,19 +16,24 @@ public static class CarRepositoriesDependencyInjection
     {
         // Создание
         services.AddScoped<ICreateRepository<Manufacturer>, CreateManufacturerRepository>();
+        services.AddScoped<ICreateRepository<ModelAuto>, CreateModelAutoRepository>();
+        services.AddScoped<ICreateRepository<ModelGeneration>, CreateModelGenerationRepository>();
 
         // Обновление
         services.AddScoped<IUpdateRepository<Manufacturer>, UpdateManufacturerRepository>();
 
         // Получить все
         services.AddScoped<IGetAllRepository<Manufacturer>, GetAllManufacturerRepository>();
+        services.AddScoped<IGetAllRepository<ModelAuto>, GetAllModelAutoRepository>();
 
         // Получить по Id
         services.AddScoped<IGetSingleByRepository<Manufacturer, Guid>, GetByIdManufacturerRepository>();
+        services.AddScoped<IGetByListRepository<ModelGeneration, Guid>, GetByIdModelGenerationRepository>();
 
         // Поиск по типам
         services.AddScoped<IGetSingleByRepository<Manufacturer, string>, GetByNameManufacturerRepository>();
         services.AddScoped<IGetByListRepository<GetManufacturerRespose, string>, GetByListNameManufacturerRepository>();
+        services.AddScoped<IGetByListRepository<ModelAuto, Guid>, GetByListManufacturerModelAutoRepository>();
 
         return services;
     }

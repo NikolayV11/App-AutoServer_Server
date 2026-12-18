@@ -11,8 +11,7 @@ public class ModelAutoMappingConfig : IRegister
         config.NewConfig<ModelAutoEntity, ModelAuto>()
             .MapWith(e => ModelAuto.Create(
                 e.Id, e.ManufacturerId,
-                e.Model, e.Generation,
-                e.StartDate, e.EndDate
+                e.Model
                 ));
 
         config.NewConfig<ModelAuto, ModelAutoEntity>()
@@ -20,10 +19,7 @@ public class ModelAutoMappingConfig : IRegister
             {
                 Id = m.Id,
                 ManufacturerId = m.ManufacturerId,
-                Model = m.Model,
-                Generation = m.Generation,
-                StartDate = m.StartDate,
-                EndDate = m.EndDate
+                Model = m.Model
             });
     }
 }

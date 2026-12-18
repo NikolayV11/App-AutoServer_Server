@@ -31,5 +31,6 @@ public class AppDbContext : DbContext
     public DbSet<ModelAutoEntity> Models { get; set; }
     public DbSet<GenerationEntity> Generes { get; set; }
     public DbSet<ManufacturerEntity> Manufacturers { get; set; }
+    public DbSet<ModelGenerationEntity> ModelGeneration { get; set; }
 
 }

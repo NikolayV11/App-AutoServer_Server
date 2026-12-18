@@ -8,34 +8,14 @@ public class ModelAuto
     public Guid Id { get; private set; }
     public Guid ManufacturerId { get; private set; }
     public string Model {  get; private set; } = string.Empty;
-    public Generation Generation { get; private set; }
-    public DateOnly StartDate { get; private set; }
-    public DateOnly? EndDate { get; private set; }
 
     private ModelAuto(
         Guid id, Guid manufacturerId,
-        string model, Generation generation,
-        DateOnly startDate, DateOnly? endDate)
+        string model)
     {
-        Id = id;
-        ManufacturerId = manufacturerId;
-        Model = model;
-        Generation = generation;
-        StartDate = startDate;
-        EndDate = endDate;
-    }
-
-    public void UpGenerationDate(DateOnly startData, DateOnly? endData)
-    {
-        var data = GenerationDate.Create(startData, endData);
-
-        StartDate = data.StartDate;
-        EndDate= data.EndDate;
-    }
-
-    public void UpGeneration(Generation generation)
-    {
-        Generation = generation;
+        Id = GuidCheckEmpty.CheckEmpty(id);
+        ManufacturerId = GuidCheckEmpty.CheckEmpty(manufacturerId);
+        Model = VehicleTitle.Create(model);
     }
 
     public void UpModel(string model)
@@ -49,20 +29,16 @@ public class ModelAuto
         {
             throw new UnauthorizedAccessException(nameof(role));
         }
-
-        ManufacturerId = manufacturerId;
+        
+        ManufacturerId = GuidCheckEmpty.CheckEmpty(manufacturerId);
     }
 
     public static ModelAuto Create(
         Guid id, Guid manufacturerId,
-        string model, Generation generation,
-        DateOnly startDate, DateOnly? endDate)
+        string model)
     {
-        var nameModel = VehicleTitle.Create(model);
-        var dates = GenerationDate.Create(startDate, endDate);
 
         return new ModelAuto(
-            id, manufacturerId, nameModel, generation,
-            dates.StartDate, dates.EndDate);
+            id, manufacturerId, model);
     }
 }

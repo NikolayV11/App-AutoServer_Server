@@ -12,9 +12,6 @@ public class ModelAutoConfiguration : IEntityTypeConfiguration<ModelAutoEntity>
         {
             // 1. Защита длины строки (минимум 3 символа без учёта пробелов по краям)
             t.HasCheckConstraint("CK_ModelAuto_Model_MinLength", "length(trim(\"Model\")) >= 3");
-
-            // 2. Дополнительно: защита логики дат (дата окончания не раньше даты начала)
-            t.HasCheckConstraint("CK_ModelAuto_Dates_Order", "\"EndDate\" IS NULL OR \"EndDate\" >= \"StartDate\"");
         });
 
         builder.HasKey(m => m.Id);
@@ -26,7 +23,7 @@ public class ModelAutoConfiguration : IEntityTypeConfiguration<ModelAutoEntity>
         builder.HasIndex(
             m => new
             {
-                m.ManufacturerId, m.Model, m.Generation
+                m.ManufacturerId, m.Model
             }).
             IsUnique();
 
@@ -37,12 +34,5 @@ public class ModelAutoConfiguration : IEntityTypeConfiguration<ModelAutoEntity>
             .HasPrincipalKey(man => man.Id)          // Поле в таблице производителей (по умолчанию Id, можно опустить)
             .IsRequired()                            // Связь обязательна (NOT NULL)
             .OnDelete(DeleteBehavior.Restrict);      // Запрет на удаление производителя, если у него есть модели
-
-        builder.HasOne<GenerationEntity>()
-            .WithMany()
-            .HasForeignKey(m => m.Generation)
-            .HasPrincipalKey(g => g.Id)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Restrict);
     }
 }
