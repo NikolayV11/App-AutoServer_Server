@@ -25,6 +25,6 @@ public class CreateModelAutoRepository : ICreateRepository<ModelAuto>
 
     public async Task<bool> CreateAsync(ModelAuto model)
     {
-        return await CreateAndResultAsync(model) is null;
+        return await CreateAndResultAsync(model) != null;
     }
 }

@@ -34,6 +34,7 @@ public static class CarRepositoriesDependencyInjection
         services.AddScoped<IGetSingleByRepository<Manufacturer, string>, GetByNameManufacturerRepository>();
         services.AddScoped<IGetByListRepository<GetManufacturerRespose, string>, GetByListNameManufacturerRepository>();
         services.AddScoped<IGetByListRepository<ModelAuto, Guid>, GetByListManufacturerModelAutoRepository>();
+        services.AddScoped<IGetSingleByRepository<ModelAuto, string>, GetByNameModelAutoRepository>();
 
         return services;
     }

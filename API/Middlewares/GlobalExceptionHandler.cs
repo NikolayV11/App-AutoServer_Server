@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
+﻿using Domain.Exceptions;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
@@ -25,6 +26,7 @@ public class GlobalExceptionHandler : IExceptionHandler
         // Распределяем статус-коды в зависимости от типа возникшей ошибки
         var statusCode = exception switch
         {
+            DuplicateNameException => HttpStatusCode.Conflict,
             InvalidOperationException => HttpStatusCode.BadRequest,
             ArgumentException => HttpStatusCode.BadRequest, // 400 Bad Request для "Пользователь не найден"
             UnauthorizedAccessException => HttpStatusCode.Unauthorized, // 401 Unauthorized
