@@ -20,7 +20,7 @@ public class GetByIdModelGenerationRepository : IGetByListRepository<ModelGenera
     {
         var e = await _context.ModelGeneration
             .AsNoTracking()
-            .Where(e => e.Id == value)
+            .Where(e => e.ModelAutoId == value)
             .OrderBy(e => e.Generation)
             .ToArrayAsync(token);
 

@@ -10,11 +10,11 @@ namespace Application.Services.Car.Create;
 public class CreateModelAutoService : ICreateService<CreateModelAutoRequest>
 {
     private readonly ICreateRepository<ModelAuto> _repository;
-    private readonly IGetSingleByRepository<ModelAuto, string> _getRepository;
+    private readonly IGetSingleByRepository<ModelAuto, CreateModelAutoRequest> _getRepository;
 
     public CreateModelAutoService(
         ICreateRepository<ModelAuto> repository,
-        IGetSingleByRepository<ModelAuto, string> getModelAuto)
+        IGetSingleByRepository<ModelAuto, CreateModelAutoRequest> getModelAuto)
     {
         _repository = repository;
         _getRepository = getModelAuto;
@@ -24,10 +24,13 @@ public class CreateModelAutoService : ICreateService<CreateModelAutoRequest>
     {
         var nameModel = VehicleTitle.Create(data.Model);
 
-        var entity = await _getRepository.GetSingleByAsync(nameModel);
+        var entity = await _getRepository.GetSingleByAsync(data);
 
-        if (entity?.ManufacturerId == data.ManufacturerId && entity?.Model == data.Model)
-            throw new DuplicateNameException(nameModel);
+        if (entity != null)
+        {
+            if (string.Equals(entity.Model, data.Model) && string.Equals(entity.ManufacturerId, data.ManufacturerId))
+                throw new DuplicateNameException(nameModel);
+        }
 
         var modelAuto = ModelAuto.Create(
             Guid.NewGuid(), data.ManufacturerId,

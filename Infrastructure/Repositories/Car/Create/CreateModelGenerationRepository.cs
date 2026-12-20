@@ -26,6 +26,6 @@ internal class CreateModelGenerationRepository : ICreateRepository<ModelGenerati
 
     public async Task<bool> CreateAsync(ModelGeneration model)
     {
-        return await CreateAndResultAsync(model) is null;
+        return await CreateAndResultAsync(model) is not null;
     }
 }

@@ -1,4 +1,5 @@
-﻿using Application.DTOs.Car.Response;
+﻿using Application.DTOs.Car.Request;
+using Application.DTOs.Car.Response;
 using Domain.Abstractions.Repositories;
 using Domain.Models.Car;
 using Infrastructure.Repositories.Car.Create;
@@ -28,13 +29,15 @@ public static class CarRepositoriesDependencyInjection
 
         // Получить по Id
         services.AddScoped<IGetSingleByRepository<Manufacturer, Guid>, GetByIdManufacturerRepository>();
+        services.AddScoped<IGetByListRepository<ModelAuto, Guid>, GetByListManufacturerModelAutoRepository>();
         services.AddScoped<IGetByListRepository<ModelGeneration, Guid>, GetByIdModelGenerationRepository>();
 
         // Поиск по типам
         services.AddScoped<IGetSingleByRepository<Manufacturer, string>, GetByNameManufacturerRepository>();
         services.AddScoped<IGetByListRepository<GetManufacturerRespose, string>, GetByListNameManufacturerRepository>();
-        services.AddScoped<IGetByListRepository<ModelAuto, Guid>, GetByListManufacturerModelAutoRepository>();
         services.AddScoped<IGetSingleByRepository<ModelAuto, string>, GetByNameModelAutoRepository>();
+        services.AddScoped<IGetSingleByRepository<ModelAuto, CreateModelAutoRequest>, GetByTypeModelAutoRepository>();
+        services.AddScoped<IGetSingleByRepository<ModelGeneration, CreateModelGenerationRequest>, GetByTypeModelGenerationRepository>();
 
         return services;
     }
