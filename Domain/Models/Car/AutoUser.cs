@@ -7,9 +7,9 @@ public class AutoUser
     public Guid Id { get; private set; }
     public Guid ClientId { get; private set; }
     public Guid ModelGenerationId { get; private set; }
-    public string VIN { get; private set; } = string.Empty;
-    public string Color { get; private set; } = string.Empty;
-    public string NumberAuto { get; private set; } = string.Empty;
+    public string VIN { get; private set; }
+    public string Color { get; private set; }
+    public string NumberAuto { get; private set; }
     public CarBodyType? CarBodyType { get; private set; }
     public Region? Region { get; private set; }
 
@@ -30,7 +30,7 @@ public class AutoUser
 
     public static AutoUser Create(
         Guid id, Guid clientId, Guid modelGenerationId,
-        string vin, string color, string numberAuto, CarBodyType? carBodyType = null, Region? region= null
+        string vin, string color, string numberAuto, CarBodyType? carBodyType, Region? region
         )
     {
         return new AutoUser(id, clientId, modelGenerationId, vin, color, numberAuto, carBodyType, region);

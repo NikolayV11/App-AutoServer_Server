@@ -22,6 +22,14 @@ public class AppDbContext : DbContext
             "generations",
             g => new GenerationEntity { Id = g, Name = g.ToString() });
 
+        modelBuilder.SeedEnumTable<CarBodyType, CarBodyTypeEntity>(
+            "car_body_types",
+            c => new CarBodyTypeEntity { Id = c, Name = c.ToString() });
+
+        modelBuilder.SeedEnumTable<Region, RegionEntity>(
+            "regions_auto",
+            r => new RegionEntity { Id = r, Name = r.ToString() });
+
     }
 
     public DbSet<UserEntity> Users { get; set; }
@@ -32,5 +40,7 @@ public class AppDbContext : DbContext
     public DbSet<GenerationEntity> Generes { get; set; }
     public DbSet<ManufacturerEntity> Manufacturers { get; set; }
     public DbSet<ModelGenerationEntity> ModelGeneration { get; set; }
-
+    public DbSet<CarBodyTypeEntity> CarBodyTypes { get; set; }
+    public DbSet<RegionEntity> Regions { get; set; }
+    public DbSet<AutoUserEntity> AutoUsers { get; set; }
 }

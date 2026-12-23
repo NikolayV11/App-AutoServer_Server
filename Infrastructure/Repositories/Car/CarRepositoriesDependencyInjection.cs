@@ -1,6 +1,7 @@
 ﻿using Application.DTOs.Car.Request;
 using Application.DTOs.Car.Response;
 using Domain.Abstractions.Repositories;
+using Domain.Abstractions.Services;
 using Domain.Models.Car;
 using Infrastructure.Repositories.Car.Create;
 using Infrastructure.Repositories.Car.GetAll;
@@ -19,6 +20,7 @@ public static class CarRepositoriesDependencyInjection
         services.AddScoped<ICreateRepository<Manufacturer>, CreateManufacturerRepository>();
         services.AddScoped<ICreateRepository<ModelAuto>, CreateModelAutoRepository>();
         services.AddScoped<ICreateRepository<ModelGeneration>, CreateModelGenerationRepository>();
+        services.AddScoped<ICreateRepository<AutoUser>, CreateAutoUserRepository>();
 
         // Обновление
         services.AddScoped<IUpdateRepository<Manufacturer>, UpdateManufacturerRepository>();
@@ -38,6 +40,7 @@ public static class CarRepositoriesDependencyInjection
         services.AddScoped<IGetSingleByRepository<ModelAuto, string>, GetByNameModelAutoRepository>();
         services.AddScoped<IGetSingleByRepository<ModelAuto, CreateModelAutoRequest>, GetByTypeModelAutoRepository>();
         services.AddScoped<IGetSingleByRepository<ModelGeneration, CreateModelGenerationRequest>, GetByTypeModelGenerationRepository>();
+        services.AddScoped<IGetByTypeService<AutoUser, CreateAutoUserRequest>, GetByTypeAutoUserRepository>();
 
         return services;
     }

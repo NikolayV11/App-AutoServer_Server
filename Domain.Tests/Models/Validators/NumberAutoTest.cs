@@ -41,4 +41,15 @@ public class NumberAutoTest
 
         Assert.Throws<ArgumentException>(ex);
     }
+
+    [Theory]
+    [InlineData("В000НУ74")]
+    [InlineData("В001НУ00")]
+    [InlineData("В000НУ00")]
+    public void Test_ArgumentException_IsZero(string number)
+    {
+        Action result = () => NumberAuto.Validate(number);
+
+        Assert.Throws<ArgumentException>(result);
+    }
 }

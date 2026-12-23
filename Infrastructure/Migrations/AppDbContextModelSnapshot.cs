@@ -22,6 +22,150 @@ namespace Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Infrastructure.Entities.Car.AutoUserEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("CarBodyType")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<Guid>("ModelGenerationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("NumberAuto")
+                        .IsRequired()
+                        .HasMaxLength(9)
+                        .HasColumnType("character varying(9)");
+
+                    b.Property<int?>("Region")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("VIN")
+                        .IsRequired()
+                        .HasMaxLength(17)
+                        .HasColumnType("character varying(17)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CarBodyType");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("ModelGenerationId");
+
+                    b.HasIndex("NumberAuto")
+                        .IsUnique();
+
+                    b.HasIndex("Region");
+
+                    b.HasIndex("VIN", "ClientId")
+                        .IsUnique();
+
+                    b.ToTable("auto_users", (string)null);
+                });
+
+            modelBuilder.Entity("Infrastructure.Entities.Car.CarBodyTypeEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("car_body_types", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 0,
+                            Name = "Sedan"
+                        },
+                        new
+                        {
+                            Id = 1,
+                            Name = "Hatchback"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Liftback"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "StationWagon"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Coupe"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Fastback"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Suv"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Minivan"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Limousine"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Convertible"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Roadster"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Name = "Targa"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Name = "Phaeton"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Name = "Pickup"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Name = "Van"
+                        });
+                });
+
             modelBuilder.Entity("Infrastructure.Entities.Car.GenerationEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -215,6 +359,73 @@ namespace Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Infrastructure.Entities.Car.RegionEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("regions_auto", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 0,
+                            Name = "Unknown"
+                        },
+                        new
+                        {
+                            Id = 1,
+                            Name = "RussiaAndCIS"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Europe"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "China"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "SouthKorea"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "MiddleEast"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Japan"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "NorthAmerica"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "AsiaGeneral"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "LatinAmerica"
+                        });
+                });
+
             modelBuilder.Entity("Infrastructure.Entities.Profiles.AdminEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -333,6 +544,31 @@ namespace Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("users", (string)null);
+                });
+
+            modelBuilder.Entity("Infrastructure.Entities.Car.AutoUserEntity", b =>
+                {
+                    b.HasOne("Infrastructure.Entities.Car.CarBodyTypeEntity", null)
+                        .WithMany()
+                        .HasForeignKey("CarBodyType")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Infrastructure.Entities.Profiles.ClientEntity", null)
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Infrastructure.Entities.Car.ModelGenerationEntity", null)
+                        .WithMany()
+                        .HasForeignKey("ModelGenerationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Infrastructure.Entities.Car.RegionEntity", null)
+                        .WithMany()
+                        .HasForeignKey("Region")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Infrastructure.Entities.Car.ModelAutoEntity", b =>
