@@ -20,7 +20,7 @@ public static class CarRepositoriesDependencyInjection
         services.AddScoped<ICreateRepository<Manufacturer>, CreateManufacturerRepository>();
         services.AddScoped<ICreateRepository<ModelAuto>, CreateModelAutoRepository>();
         services.AddScoped<ICreateRepository<ModelGeneration>, CreateModelGenerationRepository>();
-        services.AddScoped<ICreateRepository<AutoUser>, CreateAutoUserRepository>();
+        services.AddScoped<ICreateRepository<Domain.Models.Car.AutoUser>, CreateAutoUserRepository>();
 
         // Обновление
         services.AddScoped<IUpdateRepository<Manufacturer>, UpdateManufacturerRepository>();
@@ -40,7 +40,10 @@ public static class CarRepositoriesDependencyInjection
         services.AddScoped<IGetSingleByRepository<ModelAuto, string>, GetByNameModelAutoRepository>();
         services.AddScoped<IGetSingleByRepository<ModelAuto, CreateModelAutoRequest>, GetByTypeModelAutoRepository>();
         services.AddScoped<IGetSingleByRepository<ModelGeneration, CreateModelGenerationRequest>, GetByTypeModelGenerationRepository>();
-        services.AddScoped<IGetByTypeService<AutoUser, CreateAutoUserRequest>, GetByTypeAutoUserRepository>();
+        services.AddScoped<IGetByTypeService<AutoUser, AutoUser>, GetByTypeAutoUserRepository>();
+        services.AddScoped<IGetBoolRepository<Application.DTOs.Car.Request.CreateAutoUserRequest>, GetByVINAndNumberAutoUserRepository>();
+        services.AddScoped<IGetCountRepository<Guid>, GetByCountAutoUserRepository>();
+        services.AddScoped<IGetByListRepository<GetAutoUserResponse, Guid >, GetByListAutoUserRepository>();
 
         return services;
     }

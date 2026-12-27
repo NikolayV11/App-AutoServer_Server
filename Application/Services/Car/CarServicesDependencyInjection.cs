@@ -16,6 +16,7 @@ public static class CarServicesDependencyInjection
         services.AddScoped<ICreateService<CreateManufacturerRequest>, CreateManufacturerService>();
         services.AddScoped<ICreateService<CreateModelAutoRequest>, CreateModelAutoService>();
         services.AddScoped<ICreateService<CreateModelGenerationRequest>, CreateModelGenerationService>();
+        services.AddScoped<ICreateService<CreateAutoUserRequest>, CreateAutoUserService>();
 
         services.AddScoped<IGetByTypeService<GetManufacturerRespose, string>, GetByNameManufacturerService>();
         services.AddScoped<IGetTypeNoPagetService<List<GetModelAutoResponse>, Guid>, GetAllModelAutoService>();

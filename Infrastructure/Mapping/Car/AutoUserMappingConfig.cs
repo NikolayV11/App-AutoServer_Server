@@ -9,14 +9,14 @@ public class AutoUserMappingConfig : IRegister
 {
     public void Register(TypeAdapterConfig config)
     {
-        config.NewConfig<AutoUserEntity, AutoUser>()
-            .MapWith(e => AutoUser.Create(
+        config.NewConfig<AutoUserEntity, Domain.Models.Car.AutoUser>()
+            .MapWith(e => Domain.Models.Car.AutoUser.Create(
                 e.Id, e.ClientId, e.ModelGenerationId,
                 e.VIN, e.Color, e.NumberAuto,
                 e.CarBodyType, e.Region
                 ));
 
-        config.NewConfig<AutoUser, AutoUserEntity>()
+        config.NewConfig<Domain.Models.Car.AutoUser, AutoUserEntity>()
             .MapWith(e => new AutoUserEntity()
             {
                 Id = e.Id,
@@ -29,8 +29,8 @@ public class AutoUserMappingConfig : IRegister
                 Region = e.Region
             });
 
-        config.NewConfig<AutoUserEntity, CreateAutoUserRequest>()
-            .MapWith(e => new CreateAutoUserRequest(
+        config.NewConfig<AutoUserEntity, Application.DTOs.Car.Request.CreateAutoUserRequest>()
+            .MapWith(e => new Application.DTOs.Car.Request.CreateAutoUserRequest(
                 e.ClientId, e.ModelGenerationId, 
                 e.VIN, e.Color, e.NumberAuto, 
                 e.CarBodyType, e.Region

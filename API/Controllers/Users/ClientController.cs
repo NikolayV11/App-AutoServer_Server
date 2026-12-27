@@ -21,6 +21,7 @@ public class ClientController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetClient([FromQuery] Guid id)
     {
+        Console.WriteLine(id);
         var client = await _client.GetByAsync(id);
         return Ok(client);
     }

@@ -26,9 +26,9 @@ public class GlobalExceptionHandler : IExceptionHandler
         // Распределяем статус-коды в зависимости от типа возникшей ошибки
         var statusCode = exception switch
         {
-            DuplicateNameException => HttpStatusCode.Conflict,
-            InvalidOperationException => HttpStatusCode.BadRequest,
-            ArgumentException => HttpStatusCode.BadRequest, // 400 Bad Request для "Пользователь не найден"
+            DuplicateNameException or AlreadyExistsException => HttpStatusCode.Conflict, // 409 Conflict
+            LimitExceededException => HttpStatusCode.UnprocessableEntity, // 422 Unprocessable Entity (или BadRequest 400)
+            InvalidOperationException or ArgumentException => HttpStatusCode.BadRequest, // 400 Bad Request
             UnauthorizedAccessException => HttpStatusCode.Unauthorized, // 401 Unauthorized
             KeyNotFoundException => HttpStatusCode.NotFound, // 404 Not Found
             _ => HttpStatusCode.InternalServerError // 500 для непредвиденных системных сбоев

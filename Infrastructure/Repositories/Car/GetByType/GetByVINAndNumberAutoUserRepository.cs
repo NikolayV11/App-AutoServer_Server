@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories.Car.GetByType;
 
-internal class GetByVINAndNumberAutoUserRepository : IGetCountRepository<CreateAutoUserRequest>
+internal class GetByVINAndNumberAutoUserRepository : IGetBoolRepository<CreateAutoUserRequest>
 {
     private readonly AppDbContext _context;
 
@@ -13,12 +13,10 @@ internal class GetByVINAndNumberAutoUserRepository : IGetCountRepository<CreateA
         _context = context;
     }
 
-    public async Task<int> GetCountAsync(CreateAutoUserRequest date)
+    public async Task<bool > ExistsAsync(CreateAutoUserRequest date)
     {
-        var r = await _context.AutoUsers
+        return await _context.AutoUsers
             .AsNoTracking()
             .AnyAsync(e => e.VIN == date.VIN && e.NumberAuto == date.NumberAuto);
-
-        return r ? 1 : -1;
     }
 }
