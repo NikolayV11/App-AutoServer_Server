@@ -1,5 +1,6 @@
 ﻿using Domain.Models.Car;
 using Infrastructure.Entities.Car;
+using Infrastructure.Entities.JobService;
 using Infrastructure.Entities.Profiles;
 using Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
@@ -43,4 +44,5 @@ public class AppDbContext : DbContext
     public DbSet<CarBodyTypeEntity> CarBodyTypes { get; set; }
     public DbSet<RegionEntity> Regions { get; set; }
     public DbSet<AutoUserEntity> AutoUsers { get; set; }
+    public DbSet<ServiceWorkEntity> ServiceWorks { get; set; }
 }

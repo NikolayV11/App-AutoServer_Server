@@ -7,7 +7,7 @@ public class VehicleTitle
     private static readonly SearchValues<char> AllowedChars =
         SearchValues.Create("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
             + "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя"
-            + "0123456789 -");
+            + "0123456789 -()/.");
 
     private static bool HasForbiddenSymbols(string value)
     {
