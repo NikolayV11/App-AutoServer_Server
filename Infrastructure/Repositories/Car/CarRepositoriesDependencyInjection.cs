@@ -40,8 +40,8 @@ public static class CarRepositoriesDependencyInjection
         services.AddScoped<IGetSingleByRepository<ModelAuto, string>, GetByNameModelAutoRepository>();
         services.AddScoped<IGetSingleByRepository<ModelAuto, CreateModelAutoRequest>, GetByTypeModelAutoRepository>();
         services.AddScoped<IGetSingleByRepository<ModelGeneration, CreateModelGenerationRequest>, GetByTypeModelGenerationRepository>();
-        services.AddScoped<IGetByTypeService<AutoUser, AutoUser>, GetByTypeAutoUserRepository>();
-        services.AddScoped<IGetBoolRepository<Application.DTOs.Car.Request.CreateAutoUserRequest>, GetByVINAndNumberAutoUserRepository>();
+        services.AddScoped<IGetByTypeService<AutoUser, CreateAutoUserRequest>, GetByTypeAutoUserRepository>();
+        services.AddScoped<IGetBoolRepository<CreateAutoUserRequest>, GetByVINAndNumberAutoUserRepository>();
         services.AddScoped<IGetCountRepository<Guid>, GetByCountAutoUserRepository>();
         services.AddScoped<IGetByListRepository<GetAutoUserResponse, Guid >, GetByListAutoUserRepository>();
 

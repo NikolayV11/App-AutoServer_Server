@@ -22,6 +22,7 @@ public static class CarServicesDependencyInjection
         services.AddScoped<IGetTypeNoPagetService<List<GetModelAutoResponse>, Guid>, GetAllModelAutoService>();
 
         services.AddScoped<IGetTypeNoPagetService<List<GetModelGenerationResponce>, Guid>, GetAllModelGenerationService>();
+        services.AddScoped<IGetTypeNoPagetService<List<GetAutoUserResponse>, Guid>, GetAllAutoUserService>();
 
         services.AddScoped<IGetAllService<GetManufacturerRespose>, GetAllManufacturerService>();
 
